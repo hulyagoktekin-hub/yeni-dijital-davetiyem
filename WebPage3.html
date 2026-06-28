@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayşe & Hasan Düğün Davetiyesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mobil Ekran Çerçevesi */
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 92vh;
+            max-height: 850px;
+            background: linear-gradient(135deg, #4a0e17 0%, #1a0508 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 8px solid #222;
+        }
+
+            .phone-container::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .phone-container::-webkit-scrollbar-thumb {
+                background: #dfba73;
+                border-radius: 10px;
+            }
+
+        /* --- ZARF AÇILIŞI VE MÜHÜR --- */
+        #envelope-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4eae1;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s ease-in-out, opacity 0.8s ease-in-out;
+        }
+
+        .envelope-bg {
+            width: 85%;
+            height: 55%;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid #e2d1c3;
+        }
+
+        .wax-seal {
+            width: 95px;
+            height: 95px;
+            background: #8c1c2e;
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.4), 0 5px 15px rgba(140,28,46,0.4);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #dfba73;
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: bold;
+            border: 3px double #dfba73;
+            animation: pulse 2s infinite;
+        }
+
+        .envelope-text {
+            color: #634735;
+            margin-top: 25px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* --- ANA İÇERİK --- */
+        .content {
+            padding: 40px 22px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out 0.5s;
+        }
+
+        .main-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 48px;
+            color: #dfba73;
+            margin: 15px 0;
+        }
+
+        .sub-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            color: #eee;
+            font-size: 13px;
+        }
+
+        .couple-image {
+            width: 100%;
+            height: 230px;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600') center/cover;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 1px solid #dfba73;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #dfba73, transparent);
+            margin: 25px 0;
+        }
+
+        /* Geri Sayaç */
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #dfba73;
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(223, 186, 115, 0.2);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .time-box label {
+            font-size: 9px;
+            color: #dfba73;
+            text-transform: uppercase;
+        }
+
+        /* Aile Bilgileri */
+        .parents {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+            .parents h3 {
+                font-family: 'Cinzel', serif;
+                color: #dfba73;
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+        /* Program Akışı */
+        .timeline {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 15px;
+            border-left: 1px dashed #dfba73;
+        }
+
+        .timeline-item {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+            .timeline-item::before {
+                content: '♦';
+                position: absolute;
+                left: -21px;
+                color: #dfba73;
+                background: #20060a;
+                padding: 0 2px;
+                font-size: 12px;
+            }
+
+        .event-date {
+            font-weight: bold;
+            color: #dfba73;
+            font-size: 13px;
+        }
+
+        /* RSVP Formu Tasarımı */
+        .rsvp-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(223, 186, 115, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+            .rsvp-section h3 {
+                font-family: 'Cinzel', serif;
+                color: #dfba73;
+                text-align: center;
+                font-size: 15px;
+                margin-bottom: 15px;
+            }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 12px;
+                margin-bottom: 5px;
+                color: #eee;
+            }
+
+            .form-group input[type="text"] {
+                width: 100%;
+                padding: 10px;
+                border-radius: 6px;
+                border: 1px solid #dfba73;
+                background: rgba(0,0,0,0.3);
+                color: #fff;
+                font-size: 13px;
+            }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Butonlar */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background: #dfba73;
+            color: #1a0508;
+            padding: 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .btn:hover {
+                background: #fff;
+            }
+
+        .btn-wp {
+            background: #25D366;
+            color: white;
+            margin-top: 15px;
+        }
+
+            .btn-wp:hover {
+                background: #20ba5a;
+            }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="phone-container">
+
+        <div id="envelope-screen">
+            <div class="envelope-bg">
+                <div class="wax-seal" onclick="openEnvelope()">A & H</div>
+            </div>
+            <div class="envelope-text">Tıklayıp Açınız</div>
+        </div>
+
+        <div class="content" id="main-content">
+            <p class="sub-title">DÜĞÜN DAVETİYESİ</p>
+            <h1 class="main-title">Ayşe & Hasan</h1>
+
+            <p style="font-style: italic; font-size: 12px; color: #ddd; padding: 0 5px;">
+                "Birlikteliğimizi evlilikle taçlandırdığımız bu özel günde, sizleri de aramızda görmekten onur duyarız."
+            </p>
+
+            <div class="couple-image"></div>
+
+            <p class="countdown-title">Büyük Güne Kalan Süre</p>
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><label>Gün</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Saat</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Dk</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Sn</label></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="parents">
+                <div style="margin-bottom: 15px;">
+                    <h3>Kız Tarafı</h3>
+                    <p><strong>Anne:</strong> Nazlı Özen &nbsp;|&nbsp; <strong>Baba:</strong> Nazmi Özen</p>
+                </div>
+                <div>
+                    <h3>Erkek Tarafı</h3>
+                    <p><strong>Anne:</strong> Mukaddes Taşçı &nbsp;|&nbsp; <strong>Baba:</strong> Zeki Taşçı</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 style="font-family: 'Cinzel', serif; color: #dfba73; margin-bottom: 10px; font-size: 15px;">Düğün Programı</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="event-date">23.09.2026</p>
+                    <p><strong>Kına Gecesi</strong></p>
+                </div>
+                <div class="timeline-item">
+                    <p class="event-date">24.09.2026 - Saat 15:00</p>
+                    <p><strong>Gelin Alayı</strong></p>
+                </div>
+                <div class="timeline-item">
+                    <p class="event-date">24.09.2026 - Saat 17:00</p>
+                    <p><strong>Yemek İkramı</strong> <br><small style="color:#bbb;">(Erkek Tarafı Hanesinde)</small></p>
+                </div>
+                <div class="timeline-item">
+                    <p class="event-date">24.09.2026</p>
+                    <p><strong>Düğün Merasimi</strong></p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="rsvp-section">
+                <h3>Lütfen Katılım Durumunuzu Belirtin</h3>
+                <form id="rsvp-form" onsubmit="sendRSVP(event)">
+                    <div class="form-group">
+                        <label for="guest-name">Adınız Soyadınız:</label>
+                        <input type="text" id="guest-name" required placeholder="Örn: Ahmet Yılmaz">
+                    </div>
+                    <div class="form-group">
+                        <label>Katılım Durumu:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="attendance" value="Katılacağım" required> Katılacağım 😊
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="attendance" value="Katılamayacağım"> Katılamayacağım 😔
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Cevabı Gönder</button>
+                </form>
+            </div>
+
+            <a href="https://maps.google.com" target="_blank" class="btn" style="background:#fff; color:#111;">📍 Google Haritalarda Konumu Aç</a>
+
+            <a href="https://wa.me/905555555555?text=Merhaba,%20düğün%20davetiyenizi%20aldık!" target="_blank" class="btn btn-wp">💬 İletişim & WhatsApp</a>
+
+        </div>
+    </div>
+
+    <script>
+        // Zarf açıldığında tetiklenen müzik ve ekran geçişi
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope-screen');
+            const content = document.getElementById('main-content');
+            const music = document.getElementById('bg-music');
+
+            // Müzik çalmaya başlar (Tarayıcı politikaları gereği kullanıcı etkileşimi şarttır)
+            music.play().catch(error => console.log("Müzik otomatik başlatılamadı:", error));
+
+            envelope.style.transform = 'translateY(-100%)';
+            envelope.style.opacity = '0';
+            content.style.opacity = '1';
+
+            setTimeout(() => {
+                envelope.style.display = 'none';
+            }, 1000);
+        }
+
+        // Geri Sayaç Mantığı (Hedef Zaman: 23 Eylül 2026 Kına Başlangıcı varsayıldı)
+        const targetDate = new Date("Sep 23, 2026 19:00:00").getTime();
+
+        const interval = setInterval(function () {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                clearInterval(interval);
+                document.querySelector(".countdown").innerHTML = "<p style='color:#dfba73; font-weight:bold;'>Mutlu Gün Geldi!</p>";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // RSVP Form Gönderimi (WhatsApp'a yönlendirerek gelen cevabı iletir)
+        function sendRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById("guest-name").value;
+            const status = document.querySelector('input[name="attendance"]:checked').value;
+
+            // Alıcı telefon numarası (Başında 90 olacak şekilde değiştirin)
+            const phone = "905555555555";
+            const message = `Merhaba, Ben ${name}. Davetiyenize istinaden katılım durumum: ${status}`;
+
+            // WhatsApp web/mobil yönlendirmesi
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
